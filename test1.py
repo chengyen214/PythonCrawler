@@ -1,10 +1,11 @@
-import requests
-from bs4 import BeautifulSoup
+import mysql.connector
 
-url = "https://www.python.org"
+db = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="a1031426"
+)
 
-html = requests.get(url).text
+print("MySQL 連線成功")
 
-soup = BeautifulSoup(html, "lxml")
-
-print(soup.title.text)
+db.close()
